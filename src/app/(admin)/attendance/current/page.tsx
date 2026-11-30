@@ -15,7 +15,7 @@ import {
   overtimeAlertShort,
 } from "@/lib/overtime";
 import Link from "next/link";
-import { Clock, AlertTriangle, TrendingUp, CalendarRange } from "lucide-react";
+import { Clock, TrendingUp, CalendarRange } from "lucide-react";
 import type { OvertimeAlert } from "@/lib/types";
 import { allDailyData, latestOvertimePrintDate } from "@/lib/overtime-data";
 import { ExcelExportButton } from "@/components/ExcelExportButton";
@@ -151,15 +151,6 @@ export default async function CurrentOvertimePage({
   };
   currentMonth.forEach((r) => counts[r.alert_level]++);
 
-  const violations = filteredMonthly
-    .filter(
-      (r) =>
-        r.month_start === thisMonth &&
-        (r.overtime_hours >= 80 ||
-          (r.overtime_hours_3m_avg !== null && r.overtime_hours_3m_avg >= 80))
-    )
-    .sort((a, b) => b.overtime_hours - a.overtime_hours);
-
   // 月別推移（過去3ヶ月）
   const months = Array.from(
     new Set(filteredMonthly.map((r) => r.month_start))
@@ -256,56 +247,6 @@ export default async function CurrentOvertimePage({
           )
         )}
       </div>
-
-      {/* 労基法違反リスク */}
-      {violations.length > 0 && (
-        <div className="card border-red-300 bg-red-50">
-          <h2 className="font-bold text-lg text-red-700 flex items-center gap-2">
-            <AlertTriangle size={20} />
-            労基法違反リスク {violations.length}名
-          </h2>
-          <p className="text-xs text-red-600 mt-1">
-            月80時間超、または前2ヶ月平均80時間超。特別条項上限を超過する恐れがあり、至急対応が必要です。
-          </p>
-          <div className="mt-3 space-y-2">
-            {violations.map((v) => (
-              <div
-                key={v.employee_id}
-                className="bg-white rounded-lg p-3 flex items-center justify-between gap-3 border border-red-200"
-              >
-                <div className="flex items-center gap-3 flex-1">
-                  <MiniAvatar name={v.display_name} nationality={v.nationality} photoUrl={employeePhotoMap.get(v.employee_id)} size={36} />
-                  <div>
-                    <Link
-                      href={`/employees/${v.employee_id}`}
-                      className="font-medium hover:text-red-700"
-                    >
-                      {v.display_name}
-                    </Link>
-                    <div className="text-xs text-slate-500">
-                      {v.employee_code} ・ {employmentTypeLabel(v.employment_type)}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 text-right">
-                  <div>
-                    <div className="text-xs text-slate-500">当月残業</div>
-                    <div className="font-bold text-red-700">
-                      {hoursToHHMM(v.overtime_hours)}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-500">2ヶ月平均</div>
-                    <div className="font-bold text-red-700">
-                      {v.overtime_hours_3m_avg != null ? hoursToHHMM(v.overtime_hours_3m_avg) : "—"}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* 月別推移 */}
       <div className="card">
