@@ -6,7 +6,16 @@ import { Users, FileWarning, TrendingUp, LayoutDashboard, UserCircle2, Settings,
 const nav = [
   { href: "/", label: "ダッシュボード", icon: LayoutDashboard },
   { href: "/employees", label: "従業員", icon: Users },
-  { href: "/attendance", label: "勤怠・残業", icon: Clock },
+  {
+    href: "/attendance",
+    label: "勤怠・残業",
+    icon: Clock,
+    children: [
+      { href: "/attendance/management", label: "勤怠管理" },
+      { href: "/attendance/current", label: "当月残業" },
+      { href: "/attendance/overtime", label: "残業管理" },
+    ],
+  },
   { href: "/visa", label: "在留資格", icon: FileWarning },
   { href: "/departures", label: "帰国・退職予定", icon: PlaneTakeoff },
   { href: "/career", label: "キャリアラダー", icon: TrendingUp },
@@ -46,18 +55,32 @@ export function Sidebar({ userId }: { userId: string }) {
           const Icon = item.icon;
           const active = pathname === item.href;
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                active
-                  ? "bg-slate-700 text-white"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
-              }`}
-            >
-              <Icon size={18} />
-              {item.label}
-            </Link>
+            <div key={item.href}>
+              <Link
+                href={item.href}
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-slate-700 text-white"
+                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                }`}
+              >
+                <Icon size={18} />
+                {item.label}
+              </Link>
+              {item.children?.map((child) => (
+                <Link
+                  key={child.href}
+                  href={child.href}
+                  className={`block ml-6 pl-5 pr-3 py-1.5 mt-1 border-l border-slate-700 rounded-r-lg text-sm transition-colors ${
+                    pathname === child.href
+                      ? "bg-slate-700 text-white font-medium"
+                      : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                  }`}
+                >
+                  {child.label}
+                </Link>
+              ))}
+            </div>
           );
         })}
       </nav>
