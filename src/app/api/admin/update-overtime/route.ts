@@ -29,7 +29,7 @@ async function parsePdfBuffer(buf: Buffer, debug = false): Promise<{
   month_label: string;
   month_start: string;
   print_date: string;
-  data: Record<string, { overtime_hours: number; worked_hours: number; midnight_hours: number; daily: Record<string, number | null> }>;
+  data: Record<string, { overtime_hours: number; worked_hours: number; midnight_hours: number; daily: Record<string, number | null>; att: Record<string, { k: string; i: string; o: string; w: number }> }>;
   debugRows?: any[];
 }> {
   const PDFParser = (await import("pdf2json")).default;
@@ -97,6 +97,9 @@ async function parsePdfBuffer(buf: Buffer, debug = false): Promise<{
 
         // 日別残業を抽出
         const dailyMap: Record<string, number | null> = {};
+        // 勤怠チェック用（取込日まで）: k=勤務区分, i=出勤, o=退勤, w=実働時間
+        const attMap: Record<string, { k: string; i: string; o: string; w: number }> = {};
+        const printDay = printDate.slice(0, 10).replaceAll("/", "-");
 
         if (periodStart && periodEnd) {
           // y位置でグループ化
@@ -124,10 +127,24 @@ async function parsePdfBuffer(buf: Buffer, debug = false): Promise<{
             const dayText = row.find((t: any) => /^\d{1,2}\/\d{1,2}$/.test(t.text.trim()));
             if (!dayText) continue;
             const [mm, dd] = dayText.text.trim().split("/").map(Number);
-            const year = periodStart.slice(0, 4);
+            // 年をまたぐ期間（12/21〜1/20）は、開始月より前の月を翌年にする
+            const startYear = Number(periodStart.slice(0, 4));
+            const year = mm >= Number(periodStart.slice(5, 7)) ? startYear : startYear + 1;
             const dateStr = `${year}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
             // 期間外は除外
             if (dateStr < periodStart || dateStr > periodEnd) continue;
+
+            if (dateStr <= printDay) {
+              const cell = (a: number, b: number) =>
+                row.filter((t: any) => t.x >= a && t.x < b).map((t: any) => t.text.trim()).join(" ");
+              const time = (v: string) => (/^\d{1,2}:\d{2}$/.test(v) ? v : "");
+              attMap[dateStr] = {
+                k: cell(4.2, 8.4),
+                i: time(cell(11.2, 12.8)),
+                o: time(cell(12.8, 14.4)),
+                w: Math.round(parseTime(findVal(row, 47.5, 51.0) ?? "") * 100) / 100,
+              };
+            }
 
             // 実働合計(x≈48.5) - 給与実働(x≈46.6) = 残業
             const jitsuDoKeisan = findVal(row, 47.5, 51.0); // 実働合計
@@ -154,6 +171,7 @@ async function parsePdfBuffer(buf: Buffer, debug = false): Promise<{
           worked_hours: Math.round(worked * 100) / 100,
           midnight_hours: Math.round((shinyaR + shinyaJ + kyuDeep) * 100) / 100,
           daily: dailyMap,
+          att: attMap,
         };
       });
 

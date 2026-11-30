@@ -4,11 +4,14 @@
 import fs from "fs";
 import path from "path";
 
+export type AttendanceCell = { k: string; i: string; o: string; w: number };
+
 export type OvertimeEntry = {
   overtime_hours: number;
   worked_hours: number;
   midnight_hours: number;
   daily?: Record<string, number | null>;
+  att?: Record<string, AttendanceCell>;
 };
 
 export type OvertimeSource = {
@@ -41,6 +44,14 @@ for (const src of allOvertimeSources) {
   for (const [code, val] of Object.entries(src.data)) {
     if (!allDailyData[code]) allDailyData[code] = {};
     if (val.daily) Object.assign(allDailyData[code], val.daily);
+  }
+}
+
+// 社員コード → 日付 → 出退勤
+export const allAttendance: Record<string, Record<string, AttendanceCell>> = {};
+for (const src of allOvertimeSources) {
+  for (const [code, val] of Object.entries(src.data)) {
+    if (val.att) allAttendance[code] = { ...allAttendance[code], ...val.att };
   }
 }
 
