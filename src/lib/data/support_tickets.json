@@ -11153,5 +11153,35 @@
     "request_note": "名古屋の介護に転職するため、１月で退職したいと申し出。",
     "responses": [],
     "overall_note": null
+  },
+  {
+    "id": "340",
+    "seq": 340,
+    "date": "2026/12/01",
+    "time": "15:13:00",
+    "recorder": "尾崎",
+    "target_employee_code": "07038631",
+    "target_employee_id": "07038631",
+    "place": null,
+    "kind": "病院",
+    "status": "申請中",
+    "reg_img1": "/appsheet/rireki_photo/340.登録画像１－１.081815.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=13DehSgMNU7wc2zV-gSaatngmHXRDPnKi&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "機械清掃中怪我",
+    "responses": [
+      {
+        "date": "2026/12/01",
+        "time": "17:17:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/340.対応画像１ー１.081815.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1Cbk6z0bPHXh6gqVbnyip1G-UPWel1zEr&sz=w800",
+        "img2": null,
+        "img2_url": null,
+        "note": "西条病院に救急車で搬送"
+      }
+    ],
+    "overall_note": null
   }
 ]
