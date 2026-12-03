@@ -1,17 +1,12 @@
 import { AttendanceCheck } from "@/components/AttendanceCheck";
-import {
-  getAttendanceMonthlyAll,
-  getEmployees,
-} from "@/lib/data";
+import { getEmployees } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { overtimeAlertColor, overtimeAlertLabel } from "@/lib/overtime";
 import Link from "next/link";
-import { Clock, TrendingUp } from "lucide-react";
-import type { OvertimeAlert } from "@/lib/types";
+import { AttendanceSearchForm } from "@/components/AttendanceSearchForm";
+import { attendanceHref, matchesSearch, selectedStatuses, type AttendanceSearchParams } from "@/lib/attendance-search";
+import { Clock } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-
-const BAR_MAX = 100;
 
 const SITE_TABS = [
   { key: "", label: "すべて" },
@@ -30,70 +25,20 @@ const SITE_TO_ORG: Record<string, string> = {
   協同本社: "協同本社",
 };
 
-// organization_name が null の場合も考慮
-function orgMatches(orgName: string | null | undefined, site: string): boolean {
-  if (!site) return true;
-  return orgName === SITE_TO_ORG[site];
-}
-
 export default async function AttendanceManagementPage({
   searchParams,
 }: {
-  searchParams: Promise<{ site?: string }>;
+  searchParams: Promise<AttendanceSearchParams>;
 }) {
   const params = await searchParams;
-  const [allMonthly, employees] = await Promise.all([
-    getAttendanceMonthlyAll(),
-    getEmployees(),
-  ]);
+  const employees = await getEmployees();
 
-  // 工場フィルタ用: employee_id → organization_name
-  const orgByEmpId = new Map(employees.map((e) => [e.id, e.organization_name]));
-
-  function matchesSite(employeeId: string): boolean {
-    if (!params.site) return true;
-    return orgMatches(orgByEmpId.get(employeeId), params.site);
-  }
-
-  const filteredMonthly = allMonthly.filter((r) => matchesSite(r.employee_id));
-
-  const now = new Date();
-  // 集計期間は21日〜翌月20日。20日以下は前月が当期
-  const periodDate = now.getDate() <= 20
-    ? new Date(now.getFullYear(), now.getMonth() - 1, 1)
-    : new Date(now.getFullYear(), now.getMonth(), 1);
-  const thisMonth = `${periodDate.getFullYear()}-${String(periodDate.getMonth() + 1).padStart(2, "0")}-01`;
-
-  const currentMonth = filteredMonthly.filter((r) => r.month_start === thisMonth);
-
-  // 集計
-  const counts: Record<OvertimeAlert, number> = {
-    safe: 0,
-    notice: 0,
-    warning: 0,
-    critical: 0,
-    danger: 0,
-  };
-  currentMonth.forEach((r) => counts[r.alert_level]++);
-
-  // 月別推移（過去3ヶ月）
-  const months = Array.from(
-    new Set(filteredMonthly.map((r) => r.month_start))
-  ).sort();
-  const trendByMonth = months.map((m) => {
-    const rs = filteredMonthly.filter((r) => r.month_start === m);
-    return {
-      month: m,
-      avg: rs.reduce((s, r) => s + r.overtime_hours, 0) / Math.max(rs.length, 1),
-      max: Math.max(...rs.map((r) => r.overtime_hours), 0),
-      warningPlus: rs.filter(
-        (r) =>
-          r.alert_level === "warning" ||
-          r.alert_level === "critical" ||
-          r.alert_level === "danger"
-      ).length,
-    };
-  });
+  const targets = employees.filter(
+    (e) =>
+      e.status === "active" &&
+      matchesSearch(e, params) &&
+      (!params.site || e.organization_name === SITE_TO_ORG[params.site])
+  );
 
   return (
     <div className="space-y-8">
@@ -102,14 +47,14 @@ export default async function AttendanceManagementPage({
           <Clock size={22} /> 勤怠管理
         </h1>
         <p className="text-sm text-slate-500 mt-1">
-          残業時間の監視と、出勤・退勤の打刻漏れや休みが続く方のチェック。
+          出勤・退勤の打刻漏れや、休みが続いている方のチェック。
         </p>
       </div>
 
       {/* 工場タブ */}
       <div className="flex gap-1 border-b border-slate-200">
         {SITE_TABS.map((tab) => {
-          const href = tab.key ? `/attendance/management?site=${tab.key}` : "/attendance/management";
+          const href = attendanceHref("/attendance/management", params, { site: tab.key });
           const active = (params.site ?? "") === tab.key;
           return (
             <Link
@@ -128,119 +73,9 @@ export default async function AttendanceManagementPage({
         })}
       </div>
 
-      {/* 閾値の説明 */}
-      <div className="card bg-slate-50">
-        <h3 className="font-bold text-sm">残業アラート基準（月間）</h3>
-        <div className="mt-3 grid grid-cols-5 gap-2 text-xs">
-          <ThresholdChip level="safe" label="〜30h" note="安全" />
-          <ThresholdChip level="notice" label="30〜45h" note="注意" />
-          <ThresholdChip level="warning" label="45〜60h" note="36協定超" />
-          <ThresholdChip level="critical" label="60〜80h" note="危険" />
-          <ThresholdChip level="danger" label="80h〜" note="過労死ライン" />
-        </div>
-      </div>
+      <AttendanceSearchForm base="/attendance/management" params={params} showStatuses />
 
-      {/* サマリ */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        {(["safe", "notice", "warning", "critical", "danger"] as OvertimeAlert[]).map(
-          (lv) => (
-            <div
-              key={lv}
-              className={cn(
-                "rounded-xl border p-4",
-                lv === "safe"
-                  ? "bg-emerald-50 border-emerald-200"
-                  : lv === "notice"
-                  ? "bg-yellow-50 border-yellow-200"
-                  : lv === "warning"
-                  ? "bg-orange-50 border-orange-200"
-                  : lv === "critical"
-                  ? "bg-red-50 border-red-200"
-                  : "bg-red-100 border-red-300"
-              )}
-            >
-              <div className="text-xs text-slate-600">
-                {overtimeAlertLabel(lv)}
-              </div>
-              <div className="text-2xl font-bold mt-1">
-                {counts[lv]}
-                <span className="text-xs font-normal text-slate-500 ml-1">
-                  名
-                </span>
-              </div>
-            </div>
-          )
-        )}
-      </div>
-
-      {/* 月別推移 */}
-      <div className="card">
-        <h3 className="font-bold flex items-center gap-2">
-          <TrendingUp size={18} /> 月別残業推移（従業員平均 vs 最大）
-        </h3>
-        <div className="mt-4 space-y-3">
-          {trendByMonth.map((t) => (
-            <div key={t.month} className="grid grid-cols-12 gap-2 items-center">
-              <div className="col-span-2 text-xs text-slate-500">
-                {t.month.slice(0, 7)}
-              </div>
-              <div className="col-span-4">
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 bg-slate-100 rounded-full h-3 overflow-hidden">
-                    <div
-                      className="bg-brand-500 h-full"
-                      style={{ width: `${(t.avg / BAR_MAX) * 100}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-mono w-14 text-right">
-                    {t.avg.toFixed(1)}h
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">平均</div>
-              </div>
-              <div className="col-span-4">
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 bg-slate-100 rounded-full h-3 overflow-hidden">
-                    <div
-                      className="bg-red-500 h-full"
-                      style={{ width: `${(t.max / BAR_MAX) * 100}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-mono w-14 text-right">
-                    {t.max.toFixed(1)}h
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">最大</div>
-              </div>
-              <div className="col-span-2 text-right text-xs text-slate-600">
-                警告以上 {t.warningPlus}名
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 勤怠チェック */}
-      <AttendanceCheck
-        employees={employees.filter((e) => e.status === "active" && matchesSite(e.id))}
-      />
-    </div>
-  );
-}
-
-function ThresholdChip({
-  level,
-  label,
-  note,
-}: {
-  level: OvertimeAlert;
-  label: string;
-  note: string;
-}) {
-  return (
-    <div className={cn("rounded-lg px-3 py-2", overtimeAlertColor(level))}>
-      <div className="font-bold">{label}</div>
-      <div className="text-[10px] opacity-80">{note}</div>
+      <AttendanceCheck employees={targets} statuses={selectedStatuses(params.st)} />
     </div>
   );
 }

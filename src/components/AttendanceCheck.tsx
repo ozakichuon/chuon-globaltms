@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarRange } from "lucide-react";
 import { MiniAvatar } from "@/components/Avatar";
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { employeePhotoMap } from "@/lib/excel-data";
 import { employmentTypeLabel } from "@/lib/labels";
 import { allAttendance, latestOvertimePrintDate, type AttendanceCell } from "@/lib/overtime-data";
@@ -48,7 +49,7 @@ function absenceStreak(days: Record<string, AttendanceCell>, lastDate: string): 
   return count;
 }
 
-export function AttendanceCheck({ employees }: { employees: EmployeeSummary[] }) {
+export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSummary[]; statuses: string[] }) {
   const printDay = latestOvertimePrintDate
     ? latestOvertimePrintDate.slice(0, 10).replace(/\//g, "-")
     : new Date().toISOString().slice(0, 10);
@@ -70,10 +71,32 @@ export function AttendanceCheck({ employees }: { employees: EmployeeSummary[] })
       const cells = dates.map((d) => (days[d] ? { ...days[d], ...judge(days[d]) } : null));
       const issues = cells.filter((c) => c && c.kind !== "normal" && c.kind !== "holiday").length;
       if (issues === 0) return null;
+      // 状況が選択されていれば、いずれかに該当する人だけに絞る
+      if (statuses.length > 0 && !cells.some((c) => c && statuses.includes(c.label))) return null;
       return { e, cells, issues, streak: absenceStreak(days, lastDate) };
     })
     .filter((r) => r !== null)
     .sort((a, b) => b.streak - a.streak || b.issues - a.issues || a.e.employee_code.localeCompare(b.e.employee_code));
+
+  const weekday = (d: string) => WEEKDAY_JA[new Date(`${d}T00:00:00Z`).getUTCDay()];
+
+  const exportHeaders = [
+    "社員番号", "氏名", "組織", "雇用形態",
+    ...dates.map((d) => `${Number(d.slice(5, 7))}/${d.slice(8, 10)}(${weekday(d)})`),
+    "連続休み(日)",
+  ];
+  const exportRows = rows.map(({ e, cells, streak }) => [
+    e.employee_code,
+    e.display_name,
+    e.organization_name ?? "",
+    employmentTypeLabel(e.employment_type),
+    ...cells.map((c) => {
+      if (!c) return "";
+      const time = c.i || c.o ? `${c.i || "--:--"}〜${c.o || "--:--"}` : "";
+      return [c.label, time].filter(Boolean).join(" ");
+    }),
+    streak >= 2 ? streak : "",
+  ]);
 
   return (
     <div className="card">
@@ -87,12 +110,22 @@ export function AttendanceCheck({ employees }: { employees: EmployeeSummary[] })
             出勤・退勤の打刻漏れ、休日以外の休み、実働{SHORT_HOURS}時間以内の方をチェック
           </p>
         </div>
-        {latestOvertimePrintDate && (
-          <div className="text-right shrink-0">
-            <div className="text-xs text-slate-500">残業取込</div>
-            <div className="font-bold text-sm">{latestOvertimePrintDate}</div>
-          </div>
-        )}
+        <div className="flex items-start gap-4 shrink-0">
+          {rows.length > 0 && (
+            <ExcelExportButton
+              headers={exportHeaders}
+              rows={exportRows}
+              filename={`勤怠チェック_${lastDate}${statuses.length ? `_${statuses.join("・")}` : ""}.xlsx`}
+              sheetName="勤怠チェック"
+            />
+          )}
+          {latestOvertimePrintDate && (
+            <div className="text-right">
+              <div className="text-xs text-slate-500">残業取込</div>
+              <div className="font-bold text-sm">{latestOvertimePrintDate}</div>
+            </div>
+          )}
+        </div>
       </div>
 
       {dates.length === 0 ? (
@@ -108,7 +141,7 @@ export function AttendanceCheck({ employees }: { employees: EmployeeSummary[] })
               <tr className="text-xs text-slate-500 border-b">
                 <th className="py-2 px-2 text-left">氏名</th>
                 {dates.map((d) => {
-                  const dow = new Date(`${d}T00:00:00Z`).getUTCDay();
+                  const dow = WEEKDAY_JA.indexOf(weekday(d));
                   return (
                     <th key={d} className="py-2 px-1 text-center w-28">
                       <div className="font-mono text-sm font-bold text-slate-800">

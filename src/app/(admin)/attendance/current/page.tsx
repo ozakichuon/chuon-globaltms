@@ -15,6 +15,8 @@ import {
   overtimeAlertShort,
 } from "@/lib/overtime";
 import Link from "next/link";
+import { AttendanceSearchForm } from "@/components/AttendanceSearchForm";
+import { attendanceHref, hasSearch, matchesSearch, type AttendanceSearchParams } from "@/lib/attendance-search";
 import { Clock, TrendingUp, CalendarRange } from "lucide-react";
 import type { OvertimeAlert } from "@/lib/types";
 import { allDailyData, latestOvertimePrintDate } from "@/lib/overtime-data";
@@ -80,14 +82,11 @@ function orgMatches(orgName: string | null | undefined, site: string): boolean {
 export default async function CurrentOvertimePage({
   searchParams,
 }: {
-  searchParams: Promise<{ site?: string; order?: string }>;
+  searchParams: Promise<AttendanceSearchParams>;
 }) {
   const params = await searchParams;
   const order = params.order === "asc" ? "asc" : "desc";
-  const hrefWith = (site: string, ord: string) => {
-    const qs = [site ? `site=${site}` : "", ord === "asc" ? "order=asc" : ""].filter(Boolean).join("&");
-    return qs ? `/attendance/current?${qs}` : "/attendance/current";
-  };
+  const hrefWith = (site: string, ord: string) => attendanceHref("/attendance/current", params, { site, order: ord });
   const [allMonthly, employees] = await Promise.all([
     getAttendanceMonthlyAll(),
     getEmployees(),
@@ -96,7 +95,10 @@ export default async function CurrentOvertimePage({
   // 工場フィルタ用: employee_id → organization_name
   const orgByEmpId = new Map(employees.map((e) => [e.id, e.organization_name]));
 
+  const searchedIds = new Set(employees.filter((e) => matchesSearch(e, params)).map((e) => e.id));
+
   function matchesSite(employeeId: string): boolean {
+    if (hasSearch(params) && !searchedIds.has(employeeId)) return false;
     if (!params.site) return true;
     return orgMatches(orgByEmpId.get(employeeId), params.site);
   }
@@ -202,6 +204,8 @@ export default async function CurrentOvertimePage({
           );
         })}
       </div>
+
+      <AttendanceSearchForm base="/attendance/current" params={params} />
 
       {/* 閾値の説明 */}
       <div className="card bg-slate-50">

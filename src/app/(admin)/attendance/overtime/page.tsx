@@ -7,7 +7,10 @@ import { employeePhotoMap } from "@/lib/excel-data";
 import { cn, hoursToHHMM } from "@/lib/utils";
 import { employmentTypeLabel } from "@/lib/labels";
 import { overtimeAlertColor, overtimeAlertLabel } from "@/lib/overtime";
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import Link from "next/link";
+import { AttendanceSearchForm } from "@/components/AttendanceSearchForm";
+import { attendanceHref, hasSearch, matchesSearch, type AttendanceSearchParams } from "@/lib/attendance-search";
 import { Clock, AlertTriangle, TrendingUp } from "lucide-react";
 import type { OvertimeAlert } from "@/lib/types";
 
@@ -41,7 +44,7 @@ function orgMatches(orgName: string | null | undefined, site: string): boolean {
 export default async function OvertimeManagementPage({
   searchParams,
 }: {
-  searchParams: Promise<{ site?: string }>;
+  searchParams: Promise<AttendanceSearchParams>;
 }) {
   const params = await searchParams;
   const [allMonthly, employees] = await Promise.all([
@@ -52,7 +55,10 @@ export default async function OvertimeManagementPage({
   // 工場フィルタ用: employee_id → organization_name
   const orgByEmpId = new Map(employees.map((e) => [e.id, e.organization_name]));
 
+  const searchedIds = new Set(employees.filter((e) => matchesSearch(e, params)).map((e) => e.id));
+
   function matchesSite(employeeId: string): boolean {
+    if (hasSearch(params) && !searchedIds.has(employeeId)) return false;
     if (!params.site) return true;
     return orgMatches(orgByEmpId.get(employeeId), params.site);
   }
@@ -120,7 +126,7 @@ export default async function OvertimeManagementPage({
       {/* 工場タブ */}
       <div className="flex gap-1 border-b border-slate-200">
         {SITE_TABS.map((tab) => {
-          const href = tab.key ? `/attendance/overtime?site=${tab.key}` : "/attendance/overtime";
+          const href = attendanceHref("/attendance/overtime", params, { site: tab.key });
           const active = (params.site ?? "") === tab.key;
           return (
             <Link
@@ -138,6 +144,8 @@ export default async function OvertimeManagementPage({
           );
         })}
       </div>
+
+      <AttendanceSearchForm base="/attendance/overtime" params={params} />
 
       {/* 閾値の説明 */}
       <div className="card bg-slate-50">
@@ -234,10 +242,26 @@ export default async function OvertimeManagementPage({
       {/* 労基法違反リスク */}
       {violations.length > 0 && (
         <div className="card border-red-300 bg-red-50">
-          <h2 className="font-bold text-lg text-red-700 flex items-center gap-2">
-            <AlertTriangle size={20} />
-            労基法違反リスク {violations.length}名
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-bold text-lg text-red-700 flex items-center gap-2">
+              <AlertTriangle size={20} />
+              労基法違反リスク {violations.length}名
+            </h2>
+            <ExcelExportButton
+              headers={["社員番号", "氏名", "組織", "雇用形態", "当月残業(h)", "当月残業(HH:MM)", "2ヶ月平均(HH:MM)"]}
+              rows={violations.map((v) => [
+                v.employee_code,
+                v.display_name,
+                orgByEmpId.get(v.employee_id) ?? "",
+                employmentTypeLabel(v.employment_type),
+                Math.round(v.overtime_hours * 100) / 100,
+                hoursToHHMM(v.overtime_hours),
+                v.overtime_hours_3m_avg != null ? hoursToHHMM(v.overtime_hours_3m_avg) : "",
+              ])}
+              filename={`労基法違反リスク_${thisMonth.slice(0, 7)}.xlsx`}
+              sheetName="労基法違反リスク"
+            />
+          </div>
           <p className="text-xs text-red-600 mt-1">
             月80時間超、または前2ヶ月平均80時間超。特別条項上限を超過する恐れがあり、至急対応が必要です。
           </p>
