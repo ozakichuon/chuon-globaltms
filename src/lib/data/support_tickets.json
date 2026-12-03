@@ -11183,5 +11183,43 @@
       }
     ],
     "overall_note": null
+  },
+  {
+    "id": "341",
+    "seq": 341,
+    "date": "2026/12/03",
+    "time": "12:59:30",
+    "recorder": "尾崎",
+    "target_employee_code": "08001404",
+    "target_employee_id": "08001404",
+    "place": null,
+    "kind": "購入",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/341.登録画像１－１.040048.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=18kJGCBX_4h99QQV_dIbK0zio_uP8mHTw&sz=w800",
+    "reg_img2": "/appsheet/rireki_photo/341.登録画像１－２.040048.jpg",
+    "reg_img2_url": "https://drive.google.com/thumbnail?id=1v4KSXawB9sw2baI_x424aB9Bbtwt7pth&sz=w800",
+    "request_note": "アトム604、電子レンジ交換",
+    "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "342",
+    "seq": 342,
+    "date": "2026/12/03",
+    "time": "13:00:44",
+    "recorder": "尾崎",
+    "target_employee_code": "07001619",
+    "target_employee_id": "07001619",
+    "place": "アトム406",
+    "kind": "購入",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/342.登録画像１－１.040143.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1aGBuOiYEUnYQFCNMySTLi42vzcw3VJUS&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "アトム406、電子レンジ交換",
+    "responses": [],
+    "overall_note": null
   }
 ]
