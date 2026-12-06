@@ -11180,6 +11180,16 @@
         "img2": "/appsheet/rireki_photo/340.対応画像１－２.064815.jpg",
         "img2_url": "https://drive.google.com/thumbnail?id=1Pj_aBJSlXuQ4Er6o1XltdiUErCpMl1g-&sz=w800",
         "note": "西条病院に救急車で搬送、レントゲンや検査するも骨や筋など問題ない。次回12/3、11:30受診"
+      },
+      {
+        "date": "2026/12/03",
+        "time": "11:00:00",
+        "responder": null,
+        "img1": null,
+        "img1_url": null,
+        "img2": null,
+        "img2_url": null,
+        "note": "右手の中指4針、薬指4針、小指1針縫っている経過は良好→12/8　できたら抜糸"
       }
     ],
     "overall_note": null
@@ -11219,6 +11229,174 @@
     "reg_img2": null,
     "reg_img2_url": null,
     "request_note": "アトム406、電子レンジ交換",
+    "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "343",
+    "seq": 343,
+    "date": "2026/12/05",
+    "time": "8:39:25",
+    "recorder": "尾崎",
+    "target_employee_code": "07007700",
+    "target_employee_id": "07007700",
+    "place": null,
+    "kind": "購入",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/343.登録画像１－１.234059.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=161z8Byo_i_7gD9bztZRR1-rxhug5YDKz&sz=w800",
+    "reg_img2": "/appsheet/rireki_photo/343.登録画像１－２.234059.jpg",
+    "reg_img2_url": "https://drive.google.com/thumbnail?id=197Fo9ESUoMZUBTDE5_p80XqAXkZFhvkD&sz=w800",
+    "request_note": "アトム８０６の電気購入",
+    "responses": [
+      {
+        "date": "2026/12/05",
+        "time": "9:51:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/343.対応画像１ー１.005216.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1tYVaX_QRbpFrZ8evTh6SzED4n1OEQted&sz=w800",
+        "img2": "/appsheet/rireki_photo/343.対応画像１－２.005216.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1TRM3MY9mKpBYjw9qW2gjOSxk6AjCJ6VP&sz=w800",
+        "note": "アトム８０６へ設置完了"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "344",
+    "seq": 344,
+    "date": "2026/12/05",
+    "time": "10:32:26",
+    "recorder": "尾崎",
+    "target_employee_code": "07007700",
+    "target_employee_id": "07007700",
+    "place": null,
+    "kind": "修理",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/344.登録画像１－１.013406.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1ZeenGUdblZgNZGDL9OQ4b4JgMWTQGtbD&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "電気がつかない",
+    "responses": [
+      {
+        "date": "2026/12/05",
+        "time": "11:32:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/344.対応画像１ー１.023251.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1tILscMHdvKw5nASOo1558cM4G2iKqcYC&sz=w800",
+        "img2": "/appsheet/rireki_photo/344.対応画像１－２.023251.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1v0sP-DOIG2VhzB8O-ow1znGLXcHGpoUD&sz=w800",
+        "note": "ヒューズ購入し完了"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "345",
+    "seq": 345,
+    "date": "2026/12/05",
+    "time": "10:34:15",
+    "recorder": "尾崎",
+    "target_employee_code": "07007700",
+    "target_employee_id": "07007700",
+    "place": null,
+    "kind": "修理",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/345.登録画像１－１.013502.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1QzcczPgYQovbpWrmwaDpfHWY9B_-Y2lj&sz=w800",
+    "reg_img2": "/appsheet/rireki_photo/345.登録画像１－２.023557.jpg",
+    "reg_img2_url": "https://drive.google.com/thumbnail?id=1n28wg1hdUen263e06TARpnDqadUNsUzC&sz=w800",
+    "request_note": "洗濯機の水道から水漏れとフィルター交換",
+    "responses": [
+      {
+        "date": "2026/12/05",
+        "time": "11:33:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/345.対応画像１ー１.023414.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1WYCP7tNNnrUzxRAOA8ythg4E0-p1wr6C&sz=w800",
+        "img2": "/appsheet/rireki_photo/345.対応画像１－２.023557.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=12Cyl-JZk_reL1MvHtqcG38O5yk5v9-HA&sz=w800",
+        "note": "石崎さんから修理完了の連絡あり、フィルター交換"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "347",
+    "seq": 347,
+    "date": "2026/12/05",
+    "time": "11:28:48",
+    "recorder": "尾崎",
+    "target_employee_code": "07007607",
+    "target_employee_id": "07007607",
+    "place": "アトム402",
+    "kind": "購入",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/347.登録画像１－１.022931.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1fPuh_5xG3nM_bK6S3ATCnlHRf4wmyiBA&sz=w800",
+    "reg_img2": "/appsheet/rireki_photo/347.登録画像１－２.031348.jpg",
+    "reg_img2_url": "https://drive.google.com/thumbnail?id=1-imXxv2zclc7nORBL_ajsvIRKKbTvyEJ&sz=w800",
+    "request_note": "部屋の１本しかつかなく、暗く波打っている",
+    "responses": [
+      {
+        "date": "2026/12/05",
+        "time": "12:12:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/347.対応画像１ー１.031338.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1hevsMhlRcxMcHievO5JF9Se8bWYaa3yP&sz=w800",
+        "img2": "/appsheet/rireki_photo/347.対応画像１－２.031338.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1yU8y4_Rf4HYlOZK8g7xZF9K9nIyyvK_o&sz=w800",
+        "note": "蛍光灯購入より安いので、ヤマダ電機にて本体購入"
+      },
+      {
+        "date": "2026/12/05",
+        "time": "16:32:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/347.対応画像２ー１.031338.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1mEzyG2wWg292otUemUTviSh9qkzv_aJh&sz=w800",
+        "img2": "/appsheet/rireki_photo/347.対応画像２－２.073311.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=10O6Rz3sITgrhIMhy2v_1qW6n7HzuH7Zr&sz=w800",
+        "note": "交換終了"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "348",
+    "seq": 348,
+    "date": "2026/12/05",
+    "time": "13:31:16",
+    "recorder": "尾崎",
+    "target_employee_code": "07018640",
+    "target_employee_id": "07018640",
+    "place": "中野２",
+    "kind": "修理",
+    "status": "申請中",
+    "reg_img1": "/appsheet/rireki_photo/348.登録画像１－１.043439.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1mB1tYKX-DpQG8wEUaCsGfQtk2uBV-eJw&sz=w800",
+    "reg_img2": "/appsheet/rireki_photo/348.登録画像１－２.073230.jpg",
+    "reg_img2_url": "https://drive.google.com/thumbnail?id=1_NxnVTVK3okccmkQpwPfF1FaDywSOlpR&sz=w800",
+    "request_note": "トイレの後ろ側から水が出てくる",
+    "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "349",
+    "seq": 349,
+    "date": "2026/12/05",
+    "time": "16:44:39",
+    "recorder": "池内",
+    "target_employee_code": "07013665",
+    "target_employee_id": "07013665",
+    "place": null,
+    "kind": "退職",
+    "status": "申請中",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "転職が決まったので1月中に退職、退寮したいとの申し出。最終出勤について大西さんと本人で話してもらう",
     "responses": [],
     "overall_note": null
   }
