@@ -11372,13 +11372,24 @@
     "target_employee_id": "07018640",
     "place": "中野２",
     "kind": "修理",
-    "status": "申請中",
+    "status": "対応中",
     "reg_img1": "/appsheet/rireki_photo/348.登録画像１－１.043439.jpg",
     "reg_img1_url": "https://drive.google.com/thumbnail?id=1mB1tYKX-DpQG8wEUaCsGfQtk2uBV-eJw&sz=w800",
     "reg_img2": "/appsheet/rireki_photo/348.登録画像１－２.073230.jpg",
     "reg_img2_url": "https://drive.google.com/thumbnail?id=1_NxnVTVK3okccmkQpwPfF1FaDywSOlpR&sz=w800",
     "request_note": "トイレの後ろ側から水が出てくる",
-    "responses": [],
+    "responses": [
+      {
+        "date": "2026/12/07",
+        "time": "13:25:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/348.対応画像１ー１.073230.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1kocYLfW-KUHBevDcFOEMeBowMxS_wZMf&sz=w800",
+        "img2": "/appsheet/rireki_photo/348.対応画像１－２.082708.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1xm_jg1xfJF2MkyQnppd3gba11y8xQwBa&sz=w800",
+        "note": "タンクを再設置し水漏れがでない様子。ウォシュレットを使用しないようサニア通じて連絡を依頼"
+      }
+    ],
     "overall_note": null
   },
   {
