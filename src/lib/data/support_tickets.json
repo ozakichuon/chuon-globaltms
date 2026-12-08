@@ -11410,5 +11410,24 @@
     "request_note": "転職が決まったので1月中に退職、退寮したいとの申し出。最終出勤について大西さんと本人で話してもらう",
     "responses": [],
     "overall_note": null
+  },
+  {
+    "id": "350",
+    "seq": 350,
+    "date": "2026/12/08",
+    "time": "21:24:56",
+    "recorder": "尾崎",
+    "target_employee_code": "07013661",
+    "target_employee_id": "07013661",
+    "place": "中野２",
+    "kind": "修理",
+    "status": "申請中",
+    "reg_img1": "/appsheet/rireki_photo/350.登録画像１－１.122638.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1dzPO47c9IzbRXwM4Rhijnx9pVwz728Nr&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "ガスコンロが使用できない",
+    "responses": [],
+    "overall_note": null
   }
 ]
