@@ -11421,13 +11421,34 @@
     "target_employee_id": "07013661",
     "place": "中野２",
     "kind": "修理",
-    "status": "申請中",
+    "status": "対応中",
     "reg_img1": "/appsheet/rireki_photo/350.登録画像１－１.122638.jpg",
     "reg_img1_url": "https://drive.google.com/thumbnail?id=1dzPO47c9IzbRXwM4Rhijnx9pVwz728Nr&sz=w800",
     "reg_img2": null,
     "reg_img2_url": null,
     "request_note": "ガスコンロが使用できない",
-    "responses": [],
+    "responses": [
+      {
+        "date": "2026/12/09",
+        "time": "10:50:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/350.対応画像１ー１.015339.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1wKh6zk-lUumHQKTo4N8PDnMTX2pTX7CH&sz=w800",
+        "img2": "/appsheet/rireki_photo/350.対応画像１－２.015339.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1LRaVa2-6AREjeZ7YqPFaEBS27fu_WTQP&sz=w800",
+        "note": "IHのブレーカーがおちていたので復帰し電源は着くが、H15（右側のIDが不能）で使用できない。その他の３つは使用可能状態。"
+      },
+      {
+        "date": "2026/12/09",
+        "time": "14:30:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/350.対応画像２ー１.063158.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=10qfwrnrh7_jmt6H4Kh2pIozleJ3O-wQ6&sz=w800",
+        "img2": "/appsheet/rireki_photo/350.対応画像２－２.063158.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1G9POsU2K78xe73WWcISlx8-aplWv6erF&sz=w800",
+        "note": "アベレージ社長に電話連絡の上、見積もりの依頼"
+      }
+    ],
     "overall_note": null
   }
 ]
