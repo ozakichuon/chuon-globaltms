@@ -11164,7 +11164,7 @@
     "target_employee_id": "07038631",
     "place": null,
     "kind": "病院",
-    "status": "対応中",
+    "status": "完了",
     "reg_img1": "/appsheet/rireki_photo/340.登録画像１－１.081815.jpg",
     "reg_img1_url": "https://drive.google.com/thumbnail?id=13DehSgMNU7wc2zV-gSaatngmHXRDPnKi&sz=w800",
     "reg_img2": "/appsheet/rireki_photo/340.登録画像１－２.064815.jpg",
@@ -11190,6 +11190,16 @@
         "img2": null,
         "img2_url": null,
         "note": "右手の中指4針、薬指4針、小指1針縫っている経過は良好→12/8　できたら抜糸"
+      },
+      {
+        "date": "2026/12/08",
+        "time": "11:08:00",
+        "responder": "白石",
+        "img1": "/appsheet/rireki_photo/340.対応画像３ー１.011150.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1gHqk62muBiNOxq1Ng9SDQCdO-3OD9xoS&sz=w800",
+        "img2": "/appsheet/rireki_photo/340.対応画像３－２.011150.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1hd9n94GWT3WjXplHFpL9rnDMW8ZJ7w-O&sz=w800",
+        "note": "抜糸すみ、経過観察、12/21～勤務可能"
       }
     ],
     "overall_note": null
@@ -11449,6 +11459,82 @@
         "note": "アベレージ社長に電話連絡の上、見積もりの依頼"
       }
     ],
+    "overall_note": null
+  },
+  {
+    "id": "351",
+    "seq": 351,
+    "date": "2026/12/10",
+    "time": "16:12:12",
+    "recorder": "尾崎",
+    "target_employee_code": "07018666",
+    "target_employee_id": "07018666",
+    "place": null,
+    "kind": "修理",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/351.登録画像１－１.071308.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1S3VhFUoa3n9cURo__2VKOMJblppRIEbH&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "自転車ライト交換",
+    "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "352",
+    "seq": 352,
+    "date": "2026/12/10",
+    "time": "16:17:46",
+    "recorder": "池内",
+    "target_employee_code": "07018627",
+    "target_employee_id": "07018627",
+    "place": "牛渕１",
+    "kind": "退職",
+    "status": "申請中",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "大阪へ転職するので1/20で退職したい申し出。こちらとしては1月退職が多く、年末年始の長期休みもあるため退職を2月にできないかティアラに伝えている。転職先の入社日も全く決まってないようなので、わかり次第ティアラから報告をもらう",
+    "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "353",
+    "seq": 353,
+    "date": "2026/12/10",
+    "time": "22:25:50",
+    "recorder": "池内",
+    "target_employee_code": "07013687",
+    "target_employee_id": "07013687",
+    "place": null,
+    "kind": "退職",
+    "status": "申請中",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "退職の申し出。姉と一緒に働くため転職するとのこと。時期についてヒアリング中です",
+    "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "354",
+    "seq": 354,
+    "date": "2026/12/10",
+    "time": "22:26:57",
+    "recorder": "池内",
+    "target_employee_code": "07013689",
+    "target_employee_id": "07013689",
+    "place": null,
+    "kind": "退職",
+    "status": "対応中",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "アニサー帰国して進学したいので2月20日で退職する予定",
+    "responses": [],
     "overall_note": null
   }
 ]
