@@ -384,38 +384,6 @@
     "gender": "男"
   },
   {
-    "id": "37822b78-3782-5782-b7822b-37822b783782",
-    "dormitory_id": "5a232eb8-ad12-4afc-8918-0bb0a954941e",
-    "dormitory_name": "ビレッジハウス松山上野",
-    "room_id": "78757254-7875-5875-b87572-787572547875",
-    "room_no": "4-504",
-    "resident_name": "ニマトゥル マウリダ",
-    "employee_id": "37822b78-3782-5782-b7822b-37822b783782",
-    "employee_code": "07013638",
-    "photo_url": "https://drive.google.com/thumbnail?id=1W4BVx5KRP5wxkzlky7TvSu1I3NZEPfBx&sz=w800",
-    "rent_burden": null,
-    "workplace": "津吉",
-    "nationality": "インドネシア",
-    "visa_type": "特定技能１号",
-    "gender": "女"
-  },
-  {
-    "id": "9e0a5a10-9e0a-5e0a-9e0a5a-9e0a5a109e0a",
-    "dormitory_id": "5a232eb8-ad12-4afc-8918-0bb0a954941e",
-    "dormitory_name": "ビレッジハウス松山上野",
-    "room_id": "78757254-7875-5875-b87572-787572547875",
-    "room_no": "4-504",
-    "resident_name": "ナギサ コニタ",
-    "employee_id": "9e0a5a10-9e0a-5e0a-9e0a5a-9e0a5a109e0a",
-    "employee_code": "07013638-1",
-    "photo_url": "https://drive.google.com/thumbnail?id=1CDd78unBnCUas84sdTrxWYDVW4tM9Yun&sz=w800",
-    "rent_burden": null,
-    "workplace": "津吉",
-    "nationality": "インドネシア",
-    "visa_type": "特定活動",
-    "gender": "女"
-  },
-  {
     "id": "421cc340-421c-521c-821cc3-421cc340421c",
     "dormitory_id": "5a232eb8-ad12-4afc-8918-0bb0a954941e",
     "dormitory_name": "ビレッジハウス松山上野",
@@ -1421,22 +1389,6 @@
     "workplace": "協同本社",
     "nationality": "ベトナム",
     "visa_type": "技能実習1号",
-    "gender": "男"
-  },
-  {
-    "id": "d9ab73fc-d9ab-59ab-99ab73-d9ab73fcd9ab",
-    "dormitory_id": "5a232eb8-ad12-4afc-8918-0bb0a954941e",
-    "dormitory_name": "ビレッジハウス松山上野",
-    "room_id": "78757254-7875-5875-b87572-787572547875",
-    "room_no": "4-504",
-    "resident_name": "エカ トリヤナ",
-    "employee_id": "d9ab73fc-d9ab-59ab-99ab73-d9ab73fcd9ab",
-    "employee_code": "07018601",
-    "photo_url": "https://drive.google.com/thumbnail?id=1X_Ao2nMOYi_55QonG9rY4H6jI-u8Iveo&sz=w800",
-    "rent_burden": null,
-    "workplace": "津吉",
-    "nationality": "インドネシア",
-    "visa_type": "特定技能１号",
     "gender": "男"
   },
   {
@@ -2940,7 +2892,7 @@
     "rent_burden": null,
     "workplace": "西条",
     "nationality": "ベトナム",
-    "visa_type": "特定活動",
+    "visa_type": "特定技能１号",
     "gender": "女"
   },
   {
@@ -3912,7 +3864,7 @@
     "resident_name": "ブイ ズイ クイン",
     "employee_id": "490291b0-4902-5902-890291-490291b04902",
     "employee_code": "07007607",
-    "photo_url": null,
+    "photo_url": "https://drive.google.com/thumbnail?id=1AcdbJebuJhqejwSgxH0eO175lqJHVEIQ&sz=w800",
     "rent_burden": null,
     "workplace": "本社",
     "nationality": "ベトナム",

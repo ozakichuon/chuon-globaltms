@@ -10950,9 +10950,19 @@
         "responder": "池内",
         "img1": "/appsheet/rireki_photo/332.対応画像２ー１.133154.jpg",
         "img1_url": "https://drive.google.com/thumbnail?id=1L5PpkIXAOoUs9Vj_9vNX_c8rF9Yw6GAN&sz=w800",
-        "img2": null,
-        "img2_url": null,
+        "img2": "/appsheet/rireki_photo/332.対応画像２－２.024944.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1ranboOk3TsCn8p4hlGJK9bTypOQXAP6X&sz=w800",
         "note": "11/15～11/28まで妊娠悪阻のため自宅療養とのこと"
+      },
+      {
+        "date": "2026/12/15",
+        "time": "11:48:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/332.対応画像３ー１.024944.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1FW-95eEUyZAg83jGsNkLeDaywnszxYNP&sz=w800",
+        "img2": "/appsheet/rireki_photo/332.対応画像３－２.024944.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1FlyUhNZBF8JKlDgYV-8dRqbhYP1A386M&sz=w800",
+        "note": "専務と相談し、傷病手当て申請予定"
       }
     ],
     "overall_note": null
@@ -11200,6 +11210,16 @@
         "img2": "/appsheet/rireki_photo/340.対応画像３－２.011150.jpg",
         "img2_url": "https://drive.google.com/thumbnail?id=1hd9n94GWT3WjXplHFpL9rnDMW8ZJ7w-O&sz=w800",
         "note": "抜糸すみ、経過観察、12/21～勤務可能"
+      },
+      {
+        "date": "2026/12/16",
+        "time": "11:53:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/340.対応画像４ー１.025427.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1IPnIasFCVNZSxoq-dZr0G1tCPGmQCjZE&sz=w800",
+        "img2": null,
+        "img2_url": null,
+        "note": "労災の書類提出、12/29以降とのことで、年明け"
       }
     ],
     "overall_note": null
@@ -11496,7 +11516,18 @@
     "reg_img2": null,
     "reg_img2_url": null,
     "request_note": "大阪へ転職するので1/20で退職したい申し出。こちらとしては1月退職が多く、年末年始の長期休みもあるため退職を2月にできないかティアラに伝えている。転職先の入社日も全く決まってないようなので、わかり次第ティアラから報告をもらう",
-    "responses": [],
+    "responses": [
+      {
+        "date": "2026/12/16",
+        "time": null,
+        "responder": "池内",
+        "img1": null,
+        "img1_url": null,
+        "img2": null,
+        "img2_url": null,
+        "note": "2/20退職"
+      }
+    ],
     "overall_note": null
   },
   {
@@ -11535,6 +11566,36 @@
     "reg_img2_url": null,
     "request_note": "アニサー帰国して進学したいので2月20日で退職する予定",
     "responses": [],
+    "overall_note": null
+  },
+  {
+    "id": "355",
+    "seq": 355,
+    "date": "2026/12/12",
+    "time": "6:48:32",
+    "recorder": "尾崎",
+    "target_employee_code": "07013675",
+    "target_employee_id": "07013675",
+    "place": "ビレッジ3-501",
+    "kind": "修理",
+    "status": "完了",
+    "reg_img1": "/appsheet/rireki_photo/355.登録画像１－１.214913.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1qvmZVbqvsSFzGlL89icEHyWSZHu6SgVU&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "トイレの水が止まらない",
+    "responses": [
+      {
+        "date": "2026/12/12",
+        "time": "10:46:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/355.対応画像１ー１.014701.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1E5ryQA9YVF1N--RxLrqsIvQPWn1bfd9B&sz=w800",
+        "img2": null,
+        "img2_url": null,
+        "note": "修理完了"
+      }
+    ],
     "overall_note": null
   }
 ]
