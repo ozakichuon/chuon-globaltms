@@ -11616,5 +11616,64 @@
     "request_note": null,
     "responses": [],
     "overall_note": null
+  },
+  {
+    "id": "357",
+    "seq": 357,
+    "date": "2026/12/18",
+    "time": "12:07:00",
+    "recorder": "尾崎",
+    "target_employee_code": "07013690",
+    "target_employee_id": "07013690",
+    "place": "中野３",
+    "kind": "修理",
+    "status": "申請中",
+    "reg_img1": "/appsheet/rireki_photo/357.登録画像１－１.043748.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1lqyOoB3Ecd4QxFXMy8HmNNsjq_rWDN90&sz=w800",
+    "reg_img2": "/appsheet/rireki_photo/357.登録画像１－２.043748.jpg",
+    "reg_img2_url": "https://drive.google.com/thumbnail?id=1k604xwMmF-fh6kohHBa_U499Rbu3Cm3e&sz=w800",
+    "request_note": "風呂前の電気がつかない",
+    "responses": [
+      {
+        "date": "2026/12/19",
+        "time": "13:36:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/357.対応画像１ー１.043748.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=14Y7J3gqYQLzelzzlRjCrZ8kIog2GzGyg&sz=w800",
+        "img2": "/appsheet/rireki_photo/357.対応画像１－２.043752.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1DOHFodRUy0RYh3ruLFA3hvqD-WgfWgoW&sz=w800",
+        "note": "４ヶ所の電気が切れて、廊下、階段の電気がつかない"
+      },
+      {
+        "date": "2026/12/19",
+        "time": "15:26:00",
+        "responder": "尾崎",
+        "img1": "/appsheet/rireki_photo/357.対応画像２ー１.062809.jpg",
+        "img1_url": "https://drive.google.com/thumbnail?id=1pHy3XMLOTpYnFKYim2jPMTMGcdUULcFi&sz=w800",
+        "img2": "/appsheet/rireki_photo/357.対応画像２－２.062809.jpg",
+        "img2_url": "https://drive.google.com/thumbnail?id=1nMoz72DRCse49qCTplRWIAVsyJeOmfxA&sz=w800",
+        "note": "４ヶ所電気交換、LED不可"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "358",
+    "seq": 358,
+    "date": "2026/12/19",
+    "time": "11:27:46",
+    "recorder": "尾崎",
+    "target_employee_code": null,
+    "target_employee_id": null,
+    "place": null,
+    "kind": "購入",
+    "status": "申請中",
+    "reg_img1": "/appsheet/rireki_photo/358.登録画像１－１.022840.jpg",
+    "reg_img1_url": "https://drive.google.com/thumbnail?id=1ki7O57yXoi8F7zvN-e5IpPIi7C0f68PO&sz=w800",
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": null,
+    "responses": [],
+    "overall_note": null
   }
 ]
