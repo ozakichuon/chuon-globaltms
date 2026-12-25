@@ -2773,7 +2773,7 @@
     "temporary_return_to": "2025/5/17",
     "rejoined": "2025/5/19",
     "retired": false,
-    "retired_mark": "育児休暇中",
+    "retired_mark": null,
     "retired_at": null,
     "return_cost": null,
     "ss1_insurance": "―",
