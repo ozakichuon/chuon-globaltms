@@ -38,6 +38,12 @@ export interface ExcelEmployee {
   salary_account: string | null;
   note: string | null;
   photo_path: string | null;
+  jlpt_exam?: string | null;
+  exam_qualification?: string | null;
+  bike_arrival_date?: string | null;
+  bike_no?: string | null;
+  bike_collected_date?: string | null;
+  bicycle_insurance?: string | null;
   workplace: string | null;
   section: string | null;
   no: number | null;

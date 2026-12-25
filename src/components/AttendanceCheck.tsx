@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CalendarRange } from "lucide-react";
 import { MiniAvatar } from "@/components/Avatar";
 import { ExcelExportButton } from "@/components/ExcelExportButton";
-import { employeePhotoMap } from "@/lib/excel-data";
+import { employeePhotoMap, excelEmployees } from "@/lib/excel-data";
 import { employmentTypeLabel } from "@/lib/labels";
 import { allAttendance, latestOvertimePrintDate, type AttendanceCell } from "@/lib/overtime-data";
 import { cn } from "@/lib/utils";
@@ -36,6 +36,16 @@ function judge(c: AttendanceCell): { kind: Kind; label: string } {
   if (!holiday && c.w <= SHORT_HOURS) return { kind: "short", label: `${SHORT_HOURS}h以内` };
   return { kind: "normal", label: "" };
 }
+
+const MARK_STYLE: Record<string, string> = {
+  退職: "bg-slate-200 text-slate-700 border-slate-300",
+  退職予定: "bg-red-100 text-red-700 border-red-200",
+  一時帰国: "bg-amber-100 text-amber-700 border-amber-200",
+  一時帰国予定: "bg-sky-100 text-sky-700 border-sky-200",
+  育児休暇中: "bg-pink-100 text-pink-700 border-pink-200",
+};
+
+const retiredMarkByCode = new Map(excelEmployees.map((e) => [e.employee_code, e.retired_mark]));
 
 // 休日を挟んでも途切れないものとして、直近から遡った連続休み日数を数える
 function absenceStreak(days: Record<string, AttendanceCell>, lastDate: string): number {
@@ -81,7 +91,7 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
   const weekday = (d: string) => WEEKDAY_JA[new Date(`${d}T00:00:00Z`).getUTCDay()];
 
   const exportHeaders = [
-    "社員番号", "氏名", "組織", "雇用形態",
+    "社員番号", "氏名", "勤務地", "雇用形態", "退職区分",
     ...dates.map((d) => `${Number(d.slice(5, 7))}/${d.slice(8, 10)}(${weekday(d)})`),
     "連続休み(日)",
   ];
@@ -90,6 +100,7 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
     e.display_name,
     e.organization_name ?? "",
     employmentTypeLabel(e.employment_type),
+    retiredMarkByCode.get(e.employee_code) ?? "",
     ...cells.map((c) => {
       if (!c) return "";
       const time = c.i || c.o ? `${c.i || "--:--"}〜${c.o || "--:--"}` : "";
@@ -157,7 +168,9 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ e, cells, streak }) => (
+              {rows.map(({ e, cells, streak }) => {
+                const mark = retiredMarkByCode.get(e.employee_code);
+                return (
                 <tr key={e.id} className="border-b last:border-0 hover:bg-slate-50">
                   <td className="py-2 px-2">
                     <div className="flex items-center gap-2">
@@ -166,8 +179,13 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
                         <Link href={`/employees/${e.id}`} className="font-medium hover:text-brand-600 block truncate">
                           {e.display_name}
                         </Link>
-                        <div className="text-[10px] text-slate-400">{employmentTypeLabel(e.employment_type)}</div>
+                        <div className="text-[10px] text-slate-400 whitespace-nowrap">
+                          {e.employee_code} ・ {e.organization_name ?? "—"} ・ {employmentTypeLabel(e.employment_type)}
+                        </div>
                       </div>
+                      {mark && (
+                        <span className={cn("badge border shrink-0 ml-2", MARK_STYLE[mark] ?? MARK_STYLE["退職"])}>{mark}</span>
+                      )}
                     </div>
                   </td>
                   {cells.map((c, i) => (
@@ -194,7 +212,8 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
                     )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

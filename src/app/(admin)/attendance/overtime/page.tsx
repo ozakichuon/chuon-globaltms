@@ -281,7 +281,7 @@ export default async function OvertimeManagementPage({
                       {v.display_name}
                     </Link>
                     <div className="text-xs text-slate-500">
-                      {v.employee_code} ・ {employmentTypeLabel(v.employment_type)}
+                      {v.employee_code} ・ {orgByEmpId.get(v.employee_id) ?? "—"} ・ {employmentTypeLabel(v.employment_type)}
                     </div>
                   </div>
                 </div>

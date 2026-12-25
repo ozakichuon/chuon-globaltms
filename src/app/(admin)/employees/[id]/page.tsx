@@ -325,16 +325,6 @@ export default async function EmployeeDetailPage({
             </section>
           )}
 
-          {/* 備考 */}
-          {excelFull?.note && (
-            <section className="card">
-              <h3 className="font-bold">備考</h3>
-              <div className="mt-2 text-sm whitespace-pre-wrap text-slate-700">
-                {excelFull.note}
-              </div>
-            </section>
-          )}
-
           {/* 退職情報 */}
           {excelFull?.retired && (
             <section className="card bg-slate-100 border-slate-300">
@@ -393,6 +383,27 @@ export default async function EmployeeDetailPage({
             ) : (
               <div className="mt-3 text-sm text-slate-500">日本人（対象外）</div>
             )}
+          </section>
+
+          {/* 自転車情報 */}
+          <section className="card">
+            <h3 className="font-bold">自転車情報</h3>
+            <dl className="mt-3 space-y-2 text-sm">
+              <Row label="自転車渡日" value={<TextValue v={excelFull?.bike_arrival_date} />} />
+              <Row label="自転車No-防犯" value={<TextValue v={excelFull?.bike_no} />} />
+              <Row label="自転車回収日" value={<TextValue v={excelFull?.bike_collected_date} />} />
+            </dl>
+          </section>
+
+          {/* 資格関係 */}
+          <section className="card">
+            <h3 className="font-bold">資格関係</h3>
+            <dl className="mt-3 space-y-2 text-sm">
+              <Row label="日本語検定" value={<TextValue v={excelFull?.jlpt_exam} />} />
+              <Row label="試験資格" value={<TextValue v={excelFull?.exam_qualification} />} />
+              <Row label="特定1号保険加入" value={<TextValue v={excelFull?.ss1_insurance} />} />
+              <Row label="自転車保険加入" value={<TextValue v={excelFull?.bicycle_insurance} />} />
+            </dl>
           </section>
 
           <section className="card">
@@ -478,6 +489,16 @@ export default async function EmployeeDetailPage({
 
         {/* 右：生活サポート履歴・キャリア進捗 */}
         <div className="lg:col-span-1 space-y-6">
+          {/* 備考 */}
+          {excelFull?.note && (
+            <section className="card">
+              <h3 className="font-bold">備考</h3>
+              <div className="mt-2 text-sm whitespace-pre-wrap break-words text-slate-700 max-h-64 overflow-y-auto">
+                {excelFull.note}
+              </div>
+            </section>
+          )}
+
           {/* 生活サポート履歴 */}
           {supportTickets.length > 0 && (
             <section className="card">
@@ -577,6 +598,10 @@ export default async function EmployeeDetailPage({
       </div>
     </div>
   );
+}
+
+function TextValue({ v }: { v: string | null | undefined }) {
+  return <span className="whitespace-pre-wrap break-words">{v || "—"}</span>;
 }
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {

@@ -51,22 +51,20 @@ function parseCsv(text) {
   return rows;
 }
 
-// gvizは日付型の列で複数行（改行区切りの複数日付）のセルを空にして返すため、一時帰国From/Toだけシート書き出しのCSVから取得する
-async function fetchTripsByCode() {
-  try {
-    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${KANRI_GID}`);
-    if (!res.ok) return {};
-    const rows = parseCsv((await res.text()).replace(/^﻿/, ''));
-    const header = rows[0] || [];
-    const iCode = header.indexOf('社員コード'), iFrom = header.indexOf('一時帰国From'), iTo = header.indexOf('一時帰国To');
-    if (iCode < 0 || iFrom < 0 || iTo < 0) return {};
-    const map = {};
-    for (const r of rows.slice(1)) {
-      const code = (r[iCode] || '').trim();
-      if (code) map[code] = { from: (r[iFrom] || '').trim(), to: (r[iTo] || '').trim() };
-    }
-    return map;
-  } catch { return {}; }
+// gvizは型の合わないセル（日付列の複数行など）を空で返すため、文字で欲しい列はシート書き出しのCSVから列名で取得する
+async function fetchSheetTextByCode() {
+  const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${KANRI_GID}`);
+  if (!res.ok) throw new Error(`管理表の書き出しに失敗しました (${res.status})`);
+  const rows = parseCsv((await res.text()).replace(/^\uFEFF/, ''));
+  const header = (rows[0] || []).map((h) => h.replace(/\s/g, ''));
+  const iCode = header.indexOf('社員コード');
+  if (iCode < 0) throw new Error('管理表の書き出しに社員コード列がありません');
+  const map = {};
+  for (const r of rows.slice(1)) {
+    const code = (r[iCode] || '').trim();
+    if (code) map[code] = Object.fromEntries(header.map((h, i) => [h, (r[i] || '').trim()]));
+  }
+  return map;
 }
 
 function v(cell) { return cell ? (cell.v !== undefined && cell.v !== null ? cell.v : '') : ''; }
@@ -169,7 +167,7 @@ async function main() {
   // === 管理表 → employees.json ===
   console.log('管理表を取得中...');
   const empTable = await fetchGviz('管理表');
-  const tripsByCode = await fetchTripsByCode();
+  const textByCode = await fetchSheetTextByCode();
   const rows = empTable.rows;
 
   // photo_map シートから最新のphoto_urlを取得
@@ -221,19 +219,25 @@ async function main() {
       jlpt_level: s(c[29]) || null,
       department_head: null,
       temporary_retirement_date: s(c[31]) || null,
-      temporary_return_from: (tripsByCode[code] && tripsByCode[code].from) || s(c[32]) || null,
-      temporary_return_to: (tripsByCode[code] && tripsByCode[code].to) || s(c[33]) || null,
+      temporary_return_from: (textByCode[code] || {})['一時帰国From'] || s(c[32]) || null,
+      temporary_return_to: (textByCode[code] || {})['一時帰国To'] || s(c[33]) || null,
       rejoined: s(c[34]) || null,
       // 「退職」のみ退職扱い。一時退職・退職予定・一時帰国等はすべて在籍中(false)
       retired: retireStatus.trim() === '退職',
       retired_mark: retireStatus || null,
       retired_at: s(c[36]) || null,
       return_cost: null,
-      ss1_insurance: null,
+      ss1_insurance: (textByCode[code] || {})['特定1号保険加入'] || null,
+      jlpt_exam: (textByCode[code] || {})['日本語検定'] || null,
+      exam_qualification: (textByCode[code] || {})['試験資格'] || null,
+      bike_arrival_date: (textByCode[code] || {})['自転車渡日'] || null,
+      bike_no: (textByCode[code] || {})['自転車No-防犯'] || null,
+      bike_collected_date: (textByCode[code] || {})['自転車回収日'] || null,
+      bicycle_insurance: (textByCode[code] || {})['自転車保険加入'] || null,
       ss1_entry_date: null,
       ss1_insurance_period: null,
       salary_account: null,
-      note: null,
+      note: (textByCode[code] || {})['備考'] || null,
       photo_path: null,
       photo_url: (() => {
         // 管理表の写真列からファイル名を取得し、photo_mapのURLを引く

@@ -47,26 +47,21 @@ function parseCsv(text: string): string[][] {
   return rows;
 }
 
-// gvizは日付型の列で複数行（改行区切りの複数日付）のセルを空にして返すため、一時帰国From/Toだけシート書き出しのCSVから取得する
-async function fetchTripsByCode(): Promise<Record<string, { from: string; to: string }>> {
-  try {
-    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${KANRI_GID}`);
-    if (!res.ok) return {};
-    const rows = parseCsv((await res.text()).replace(/^﻿/, ""));
-    const header = rows[0] ?? [];
-    const iCode = header.indexOf("社員コード");
-    const iFrom = header.indexOf("一時帰国From");
-    const iTo = header.indexOf("一時帰国To");
-    if (iCode < 0 || iFrom < 0 || iTo < 0) return {};
-    const map: Record<string, { from: string; to: string }> = {};
-    for (const r of rows.slice(1)) {
-      const code = (r[iCode] ?? "").trim();
-      if (code) map[code] = { from: (r[iFrom] ?? "").trim(), to: (r[iTo] ?? "").trim() };
-    }
-    return map;
-  } catch {
-    return {};
+// gvizは型の合わないセル（日付列の複数行など）を空で返すため、文字で欲しい列はシート書き出しのCSVから列名で取得する
+// 取得できないまま保存すると備考などが消えるので、失敗時は取込を中止する
+async function fetchSheetTextByCode(): Promise<Record<string, Record<string, string>>> {
+  const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${KANRI_GID}`);
+  if (!res.ok) throw new Error(`管理表の書き出しに失敗しました (${res.status})`);
+  const rows = parseCsv((await res.text()).replace(/^\uFEFF/, ""));
+  const header = (rows[0] ?? []).map((h) => h.replace(/\s/g, ""));
+  const iCode = header.indexOf("社員コード");
+  if (iCode < 0) throw new Error("管理表の書き出しに社員コード列がありません");
+  const map: Record<string, Record<string, string>> = {};
+  for (const r of rows.slice(1)) {
+    const code = (r[iCode] ?? "").trim();
+    if (code) map[code] = Object.fromEntries(header.map((h, i) => [h, (r[i] ?? "").trim()]));
   }
+  return map;
 }
 
 function v(cell: any) { return cell ? (cell.v !== undefined && cell.v !== null ? cell.v : "") : ""; }
@@ -151,12 +146,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    const [empTable, photoTable, imgMapTable, tickTable, tripsByCode] = await Promise.all([
+    const [empTable, photoTable, imgMapTable, tickTable, textByCode] = await Promise.all([
       fetchGviz("管理表"),
       fetchGviz("photo_map"),
       fetchGviz("support_img_map"),
       fetchGviz("履歴"),
-      fetchTripsByCode(),
+      fetchSheetTextByCode(),
     ]);
 
     // support_img_map
@@ -190,6 +185,7 @@ export async function POST(req: Request) {
       const c = row.c;
       if (!c || !c[4] || !c[4].v) continue;
       const code = String(v(c[4])).trim();
+      const text = textByCode[code] ?? {};
       const retireStatus = s(c[35]);
       const visaTypeJp = s(c[16]);
       const photoPath = s(c[5]);
@@ -205,12 +201,15 @@ export async function POST(req: Request) {
         residence_card_no: s(c[23]) || null, residence_card_expires_at: s(c[21]) || null,
         employment_insurance_no: null, jlpt_level: s(c[29]) || null, department_head: null,
         temporary_retirement_date: s(c[31]) || null,
-        temporary_return_from: tripsByCode[code]?.from || s(c[32]) || null,
-        temporary_return_to: tripsByCode[code]?.to || s(c[33]) || null,
+        temporary_return_from: text["一時帰国From"] || s(c[32]) || null,
+        temporary_return_to: text["一時帰国To"] || s(c[33]) || null,
         rejoined: s(c[34]) || null,
         retired: retireStatus.trim() === "退職", retired_mark: retireStatus || null,
-        retired_at: s(c[36]) || null, return_cost: null, ss1_insurance: null,
-        ss1_entry_date: null, ss1_insurance_period: null, salary_account: null, note: null,
+        retired_at: s(c[36]) || null, return_cost: null, ss1_insurance: text["特定1号保険加入"] || null,
+        ss1_entry_date: null, ss1_insurance_period: null, salary_account: null, note: text["備考"] || null,
+        jlpt_exam: text["日本語検定"] || null, exam_qualification: text["試験資格"] || null,
+        bike_arrival_date: text["自転車渡日"] || null, bike_no: text["自転車No-防犯"] || null,
+        bike_collected_date: text["自転車回収日"] || null, bicycle_insurance: text["自転車保険加入"] || null,
         photo_path: null, photo_url: photoUrl,
         section: s(c[0]), workplace: s(c[2]), residence_card_procedure: s(c[24]),
         doc_residence_card: imgUrl(s(c[46]) || null, supportImgMap),

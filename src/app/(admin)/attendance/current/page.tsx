@@ -19,7 +19,7 @@ import { AttendanceSearchForm } from "@/components/AttendanceSearchForm";
 import { attendanceHref, hasSearch, matchesSearch, type AttendanceSearchParams } from "@/lib/attendance-search";
 import { Clock, TrendingUp, CalendarRange } from "lucide-react";
 import type { OvertimeAlert } from "@/lib/types";
-import { allDailyData, latestOvertimePrintDate } from "@/lib/overtime-data";
+import { allAttendance, allDailyData, latestOvertimePrintDate } from "@/lib/overtime-data";
 import { ExcelExportButton } from "@/components/ExcelExportButton";
 
 export const dynamic = "force-dynamic";
@@ -119,11 +119,19 @@ export default async function CurrentOvertimePage({
     order === "asc" ? a.overtime_hours - b.overtime_hours : b.overtime_hours - a.overtime_hours
   );
   const filteredTop = rankedAll.slice(0, 40);
+  const workMax = Math.max(200, ...rankedAll.map((r) => r.worked_hours));
+
+  const attendanceOf = (employeeCode: string) =>
+    employeeCode.split("\n").map((c) => allAttendance[c.trim()]).find(Boolean);
+  const workTime = (employeeCode: string, date: string) => {
+    const c = attendanceOf(employeeCode)?.[date];
+    return c && (c.i || c.o) ? `${c.i || "--:--"}〜${c.o || "--:--"}` : "";
+  };
 
   const exportHeaders = [
     "順位", "社員番号", "氏名", "組織", "雇用形態",
-    "残業時間(h)", "残業時間(HH:MM)", "内深夜(HH:MM)", "2ヶ月平均(HH:MM)", "判定",
-    ...recent3Dates,
+    "残業時間(h)", "残業時間(HH:MM)", "総勤務時間(HH:MM)", "内深夜(HH:MM)", "2ヶ月平均(HH:MM)", "判定",
+    ...recent3Dates.flatMap((d) => [`${d} 残業`, `${d} 勤務`]),
   ];
   const exportRows = rankedAll.map((r, i) => {
     const daily = allDailyData[r.employee_id] ?? {};
@@ -135,10 +143,11 @@ export default async function CurrentOvertimePage({
       employmentTypeLabel(r.employment_type),
       Math.round(r.overtime_hours * 100) / 100,
       hoursToHHMM(r.overtime_hours),
+      hoursToHHMM(r.worked_hours),
       hoursToHHMM(r.late_night_hours),
       r.overtime_hours_3m_avg !== null ? hoursToHHMM(r.overtime_hours_3m_avg) : "",
       overtimeAlertLabel(r.alert_level),
-      ...recent3Dates.map((d) => dailyHHMM(daily[d] as number | null)),
+      ...recent3Dates.flatMap((d) => [dailyHHMM(daily[d] as number | null), workTime(r.employee_code, d)]),
     ];
   });
   const exportFilename = `残業ランキング_${thisMonth.slice(0, 7)}${params.site ? `_${params.site}` : ""}_${order === "asc" ? "昇順" : "降順"}.xlsx`;
@@ -351,7 +360,7 @@ export default async function CurrentOvertimePage({
                 const mm = String(parseInt(d.slice(5, 7)));
                 const dd = d.slice(8, 10);
                 return (
-                  <div key={d} className={`w-[5ch] flex justify-center font-mono text-sm font-bold text-slate-800 ${i < recent3Dates.length - 1 ? "mr-2 border-r border-solid border-slate-300" : ""}`}>
+                  <div key={d} className={`w-24 flex justify-center font-mono text-sm font-bold text-slate-800 ${i < recent3Dates.length - 1 ? "mr-2 border-r border-solid border-slate-300" : ""}`}>
                     <span className="inline-block w-[2ch] text-right">{mm}</span>
                     <span>/</span>
                     <span className="inline-block w-[2ch] text-left">{dd}</span>
@@ -379,7 +388,7 @@ export default async function CurrentOvertimePage({
                         {r.display_name}
                       </Link>
                       <div className="text-[10px] text-slate-400 truncate">
-                        {employmentTypeLabel(r.employment_type)}
+                        {r.employee_code} ・ {orgByEmpId.get(r.employee_id) ?? "—"} ・ {employmentTypeLabel(r.employment_type)}
                       </div>
                     </div>
                   </div>
@@ -392,7 +401,8 @@ export default async function CurrentOvertimePage({
                       const hhmm = dailyHHMM(val);
                       const parts = hhmm.includes(":") ? hhmm.split(":") : null;
                       return (
-                        <div key={d} className={`w-[5ch] flex justify-center font-mono text-sm ${dailyColor(val)} ${j < recent3Dates.length - 1 ? "mr-2 border-r border-solid border-slate-300" : ""}`}>
+                        <div key={d} className={`w-24 flex flex-col items-center font-mono text-sm ${j < recent3Dates.length - 1 ? "mr-2 border-r border-solid border-slate-300" : ""}`}>
+                          <div className={`flex justify-center ${dailyColor(val)}`}>
                           {parts ? (
                             <>
                               <span className="inline-block w-[2ch] text-right">{parts[0]}</span>
@@ -402,13 +412,15 @@ export default async function CurrentOvertimePage({
                           ) : (
                             <span className="w-[5ch] text-center">-</span>
                           )}
+                          </div>
+                          <div className="text-[10px] text-slate-500 h-4">{workTime(r.employee_code, d)}</div>
                         </div>
                       );
                     })}
                   </div>
                 )}
                 {/* バー */}
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 space-y-1">
                   <div className="relative bg-slate-100 rounded-full h-5 overflow-hidden">
                     <div className="absolute top-0 bottom-0 border-r-2 border-amber-300" style={{ left: `${(OVERTIME_THRESHOLDS.notice / BAR_MAX) * 100}%` }} />
                     <div className="absolute top-0 bottom-0 border-r-2 border-orange-400" style={{ left: `${(OVERTIME_THRESHOLDS.warning / BAR_MAX) * 100}%` }} />
@@ -417,6 +429,13 @@ export default async function CurrentOvertimePage({
                     <div className={cn("h-full", overtimeAlertBarColor(r.alert_level))} style={{ width: `${pct}%` }} />
                     <div className="absolute inset-0 flex items-center justify-end pr-2">
                       <span className="text-[10px] font-mono font-bold">{hoursToHHMM(r.overtime_hours)}</span>
+                    </div>
+                  </div>
+                  <div className="relative bg-slate-100 rounded-full h-4 overflow-hidden">
+                    <div className="h-full bg-sky-300" style={{ width: `${Math.min((r.worked_hours / workMax) * 100, 100)}%` }} />
+                    <div className="absolute inset-0 flex items-center justify-between px-2">
+                      <span className="text-[10px] text-slate-500">総勤務</span>
+                      <span className="text-[10px] font-mono font-bold">{hoursToHHMM(r.worked_hours)}</span>
                     </div>
                   </div>
                 </div>
@@ -429,6 +448,9 @@ export default async function CurrentOvertimePage({
         </div>
         {/* 凡例 */}
         <div className="mt-4 pt-3 border-t flex items-center gap-4 text-[10px] text-slate-500">
+          <span className="flex items-center gap-1">
+            <span className="w-4 h-2 bg-sky-300" /> 総勤務時間（下段）
+          </span>
           <span className="flex items-center gap-1">
             <span className="w-2 h-3 bg-amber-300" /> 30h
           </span>
