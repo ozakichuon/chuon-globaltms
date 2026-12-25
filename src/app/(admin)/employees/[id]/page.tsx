@@ -392,6 +392,7 @@ export default async function EmployeeDetailPage({
               <Row label="自転車渡日" value={<TextValue v={excelFull?.bike_arrival_date} />} />
               <Row label="自転車No-防犯" value={<TextValue v={excelFull?.bike_no} />} />
               <Row label="自転車回収日" value={<TextValue v={excelFull?.bike_collected_date} />} />
+              <Row label="自転車保険加入" value={<TextValue v={excelFull?.bicycle_insurance} />} />
             </dl>
           </section>
 
@@ -402,51 +403,9 @@ export default async function EmployeeDetailPage({
               <Row label="日本語検定" value={<TextValue v={excelFull?.jlpt_exam} />} />
               <Row label="試験資格" value={<TextValue v={excelFull?.exam_qualification} />} />
               <Row label="特定1号保険加入" value={<TextValue v={excelFull?.ss1_insurance} />} />
-              <Row label="自転車保険加入" value={<TextValue v={excelFull?.bicycle_insurance} />} />
             </dl>
           </section>
 
-          <section className="card">
-            <h3 className="font-bold flex items-center gap-2">
-              <Calendar size={18} /> 次の移行計画
-            </h3>
-            {emp.current_visa_status === "technical_intern_1" && (
-              <div className="mt-3 text-sm space-y-2">
-                <div className="text-slate-600">
-                  技能実習2号への移行を準備中
-                </div>
-                <div className="bg-slate-50 rounded-lg p-3 text-xs text-slate-600">
-                  必要: 技能検定基礎級 / 雇用契約の更新
-                </div>
-              </div>
-            )}
-            {emp.current_visa_status === "technical_intern_2" && (
-              <div className="mt-3 text-sm space-y-2">
-                <div className="text-slate-600">
-                  特定技能1号への移行を検討中
-                </div>
-                <div className="bg-emerald-50 border border-emerald-100 rounded-lg p-3 text-xs text-emerald-800">
-                  <div className="font-semibold">残留のメリット</div>
-                  <div className="mt-1">
-                    5年継続で推定1,500万円 / 永住到達で3,200万円
-                  </div>
-                </div>
-              </div>
-            )}
-            {emp.current_visa_status === "specified_skill_1" && (
-              <div className="mt-3 text-sm space-y-2">
-                <div className="text-slate-600">特定技能2号への昇格候補</div>
-                <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-xs text-indigo-800">
-                  <div className="font-semibold">家族帯同・永住ルート</div>
-                  <div className="mt-1">配偶者・子の帯同可能に</div>
-                </div>
-              </div>
-            )}
-            {(!emp.current_visa_status ||
-              emp.current_visa_status === "japanese") && (
-              <div className="mt-3 text-sm text-slate-500">—</div>
-            )}
-          </section>
 
           {/* 書類画像 */}
           {(() => {
@@ -592,6 +551,48 @@ export default async function EmployeeDetailPage({
               <div className="mt-4 text-sm text-slate-500">
                 最高位に到達しています
               </div>
+            )}
+          </section>
+
+          <section className="card">
+            <h3 className="font-bold flex items-center gap-2">
+              <Calendar size={18} /> 次の移行計画
+            </h3>
+            {emp.current_visa_status === "technical_intern_1" && (
+              <div className="mt-3 text-sm space-y-2">
+                <div className="text-slate-600">
+                  技能実習2号への移行を準備中
+                </div>
+                <div className="bg-slate-50 rounded-lg p-3 text-xs text-slate-600">
+                  必要: 技能検定基礎級 / 雇用契約の更新
+                </div>
+              </div>
+            )}
+            {emp.current_visa_status === "technical_intern_2" && (
+              <div className="mt-3 text-sm space-y-2">
+                <div className="text-slate-600">
+                  特定技能1号への移行を検討中
+                </div>
+                <div className="bg-emerald-50 border border-emerald-100 rounded-lg p-3 text-xs text-emerald-800">
+                  <div className="font-semibold">残留のメリット</div>
+                  <div className="mt-1">
+                    5年継続で推定1,500万円 / 永住到達で3,200万円
+                  </div>
+                </div>
+              </div>
+            )}
+            {emp.current_visa_status === "specified_skill_1" && (
+              <div className="mt-3 text-sm space-y-2">
+                <div className="text-slate-600">特定技能2号への昇格候補</div>
+                <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-xs text-indigo-800">
+                  <div className="font-semibold">家族帯同・永住ルート</div>
+                  <div className="mt-1">配偶者・子の帯同可能に</div>
+                </div>
+              </div>
+            )}
+            {(!emp.current_visa_status ||
+              emp.current_visa_status === "japanese") && (
+              <div className="mt-3 text-sm text-slate-500">—</div>
             )}
           </section>
         </div>
