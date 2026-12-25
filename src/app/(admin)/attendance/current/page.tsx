@@ -337,6 +337,7 @@ export default async function CurrentOvertimePage({
               </div>
               <ExcelExportButton
                 headers={exportHeaders}
+                photoIds={rankedAll.map((r) => r.employee_id)}
                 rows={exportRows}
                 filename={exportFilename}
                 sheetName="残業ランキング"

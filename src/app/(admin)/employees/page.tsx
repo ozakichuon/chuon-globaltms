@@ -2,14 +2,18 @@ import { Badge } from "@/components/Badge";
 import { EmployeeCard } from "@/components/EmployeeCard";
 import { getEmployees } from "@/lib/data";
 import {
+  ageAt,
   alertColor,
   careerLevelBadge,
   formatDate,
   nationalityFlag,
   tenureString,
+  zodiacOf,
 } from "@/lib/utils";
 import { employmentTypeLabel, visaLabel } from "@/lib/labels";
 import Link from "next/link";
+import { ExcelExportButton } from "@/components/ExcelExportButton";
+import { findEmployeeById } from "@/lib/excel-data";
 import { UserPlus, Search, LayoutGrid, List } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -79,6 +83,43 @@ export default async function EmployeesPage({
     return a.visa_days_until_expiry - b.visa_days_until_expiry;
   });
 
+  // Excel出力（表示中の一覧と同じ絞り込み・並び順。項目は詳細ページの基本情報・個人情報・在留資格）
+  const exportHeaders = [
+    "社員番号", "氏名", "国籍", "雇用形態", "組織", "入社日", "勤続", "JLPT",
+    "フリガナ", "呼名", "性別", "生年月日", "年齢", "干支", "配偶者", "住所", "TEL", "登録支援機関", "部署長",
+    "在留資格", "カード番号", "期限", "残日数",
+  ];
+  const exportRows = filtered.map((e) => {
+    const x = findEmployeeById(e.id);
+    const hasVisa = e.current_visa_status && e.current_visa_status !== "japanese";
+    return [
+      e.employee_code,
+      e.display_name,
+      x?.nationality ?? e.nationality,
+      e.status === "child" ? "子供" : e.visa_type_jp ?? employmentTypeLabel(e.employment_type),
+      e.organization_name ?? "",
+      e.hired_at ? formatDate(e.hired_at) : "",
+      tenureString(e.hired_at),
+      e.jlpt_level === "none" ? "" : e.jlpt_level,
+      x?.furigana ?? "",
+      x?.nickname ?? "",
+      x?.gender === "male" ? "男" : x?.gender === "female" ? "女" : "",
+      e.birth_date ? formatDate(e.birth_date) : "",
+      e.birth_date ? ageAt(e.birth_date) : "",
+      e.birth_date ? zodiacOf(e.birth_date) : "",
+      x?.marital_status ?? "",
+      e.address_jp ?? "",
+      e.phone ?? "",
+      x?.support_agency ?? "",
+      x?.department_head ?? "",
+      hasVisa ? e.visa_type_jp ?? visaLabel(e.current_visa_status) : "",
+      x?.residence_card_no ?? "",
+      e.visa_expires_at ? formatDate(e.visa_expires_at) : "",
+      e.visa_days_until_expiry,
+    ];
+  });
+  const exportFilename = `従業員一覧_${showRetired ? "退職者" : showKids ? "子供" : "在籍中"}${params.site ? `_${params.site}` : ""}.xlsx`;
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -107,6 +148,7 @@ export default async function EmployeesPage({
             )}
           </p>
         </div>
+        <div className="flex flex-col items-end gap-2">
         <div className="flex items-center gap-2">
           {/* 表示切替 */}
           <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
@@ -128,6 +170,14 @@ export default async function EmployeesPage({
           <button className="btn-primary">
             <UserPlus size={16} /> 従業員を追加
           </button>
+        </div>
+          <ExcelExportButton
+            headers={exportHeaders}
+            rows={exportRows}
+            photoIds={filtered.map((e) => e.id)}
+            filename={exportFilename}
+            sheetName="従業員一覧"
+          />
         </div>
       </div>
 
