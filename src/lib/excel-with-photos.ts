@@ -37,7 +37,7 @@ export async function downloadExcelWithPhotos({
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet(sheetName, { views: [{ state: "frozen", ySplit: 1 }] });
 
-  const PHOTO_COL = 1; // 順位の右隣
+  const PHOTO_COL = 1; // 2列目
   const withPhoto = <T,>(row: T[], photo: T) => [...row.slice(0, PHOTO_COL), photo, ...row.slice(PHOTO_COL)];
 
   ws.addRow(withPhoto(headers, "写真"));

@@ -125,6 +125,7 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
           {rows.length > 0 && (
             <ExcelExportButton
               headers={exportHeaders}
+              photoIds={rows.map(({ e }) => e.id)}
               rows={exportRows}
               filename={`勤怠チェック_${lastDate}${statuses.length ? `_${statuses.join("・")}` : ""}.xlsx`}
               sheetName="勤怠チェック"

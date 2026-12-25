@@ -248,7 +248,8 @@ export default async function OvertimeManagementPage({
               労基法違反リスク {violations.length}名
             </h2>
             <ExcelExportButton
-              headers={["社員番号", "氏名", "組織", "雇用形態", "当月残業(h)", "当月残業(HH:MM)", "2ヶ月平均(HH:MM)"]}
+              headers={["社員番号", "氏名", "勤務地", "雇用形態", "当月残業(h)", "当月残業(HH:MM)", "2ヶ月平均(HH:MM)"]}
+              photoIds={violations.map((v) => v.employee_id)}
               rows={violations.map((v) => [
                 v.employee_code,
                 v.display_name,
