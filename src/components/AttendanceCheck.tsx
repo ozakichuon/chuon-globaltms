@@ -151,6 +151,7 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
             <thead>
               <tr className="text-xs text-slate-500 border-b">
                 <th className="py-2 px-2 text-left">氏名</th>
+                <th className="py-2 px-1 text-center w-28">退職区分</th>
                 {dates.map((d) => {
                   const dow = WEEKDAY_JA.indexOf(weekday(d));
                   return (
@@ -183,10 +184,16 @@ export function AttendanceCheck({ employees, statuses }: { employees: EmployeeSu
                           {e.employee_code} ・ {e.organization_name ?? "—"} ・ {employmentTypeLabel(e.employment_type)}
                         </div>
                       </div>
-                      {mark && (
-                        <span className={cn("badge border shrink-0 ml-2", MARK_STYLE[mark] ?? MARK_STYLE["退職"])}>{mark}</span>
-                      )}
                     </div>
+                  </td>
+                  <td className="p-1 text-center align-middle">
+                    {mark ? (
+                      <div className={cn("rounded px-1 py-1 text-xs leading-tight font-bold", MARK_STYLE[mark] ?? MARK_STYLE["退職"])}>
+                        {mark}
+                      </div>
+                    ) : (
+                      <span className="text-slate-300">-</span>
+                    )}
                   </td>
                   {cells.map((c, i) => (
                     <td key={dates[i]} className="p-1 text-center align-middle">
