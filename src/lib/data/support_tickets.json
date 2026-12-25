@@ -11613,7 +11613,7 @@
     "reg_img1_url": null,
     "reg_img2": null,
     "reg_img2_url": null,
-    "request_note": null,
+    "request_note": "12月12日土曜日の晩から腹痛が始まった。痛み止めがないとずっと痛みがあり、吐き気を催すこともあった。病院でレントゲンを撮りひどい便秘が原因だった。下剤を出してもらった。",
     "responses": [],
     "overall_note": null
   },
@@ -11705,7 +11705,7 @@
     "target_employee_id": "07013660",
     "place": null,
     "kind": "病院",
-    "status": "申請中",
+    "status": "完了",
     "reg_img1": null,
     "reg_img1_url": null,
     "reg_img2": null,
@@ -11720,9 +11720,88 @@
         "img1_url": null,
         "img2": null,
         "img2_url": null,
-        "note": "金澤整形外科にて、シップと痛み止を"
+        "note": "金澤整形外科にて、シップと痛み止を１０日分もらい、終了。正月明けてもまだ治らないようなら再度受診。"
       }
     ],
+    "overall_note": null
+  },
+  {
+    "id": "361",
+    "seq": 361,
+    "date": "2026/12/25",
+    "time": "15:32:16",
+    "recorder": "池内",
+    "target_employee_code": "07018653",
+    "target_employee_id": "07018653",
+    "place": null,
+    "kind": "病院",
+    "status": "完了",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "健康診断の結果で心電図が再検査となった。",
+    "responses": [
+      {
+        "date": "2026/12/25",
+        "time": null,
+        "responder": "池内",
+        "img1": null,
+        "img1_url": null,
+        "img2": null,
+        "img2_url": null,
+        "note": "12/25天山病院にて再検査済。心電図は異常なしだが高血圧が気になる"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "362",
+    "seq": 362,
+    "date": "2026/12/21",
+    "time": "15:38:05",
+    "recorder": "池内",
+    "target_employee_code": "07018640",
+    "target_employee_id": "07018640",
+    "place": null,
+    "kind": "病院",
+    "status": "完了",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "お尻が痛い。痔のような症状が1週間ほど続いてるので受診希望。",
+    "responses": [
+      {
+        "date": null,
+        "time": null,
+        "responder": "池内",
+        "img1": null,
+        "img1_url": null,
+        "img2": null,
+        "img2_url": null,
+        "note": "玉井整形肛門外科受診。下剤と痔の薬で様子見"
+      }
+    ],
+    "overall_note": null
+  },
+  {
+    "id": "363",
+    "seq": 363,
+    "date": "2026/12/21",
+    "time": "14:00:00",
+    "recorder": "白石",
+    "target_employee_code": "07038660",
+    "target_employee_id": "07038660",
+    "place": "西条寮",
+    "kind": "病院",
+    "status": "完了",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "４日前から腕の痛み。関節も痛い。診断は筋肉痛で、ロキソニン湿布をだしてもらった。",
+    "responses": [],
     "overall_note": null
   }
 ]
