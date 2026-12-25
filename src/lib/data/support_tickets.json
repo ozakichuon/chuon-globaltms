@@ -11694,5 +11694,35 @@
     "request_note": "エアコンの暖房が点滅して使用できない",
     "responses": [],
     "overall_note": null
+  },
+  {
+    "id": "360",
+    "seq": 360,
+    "date": "2026/12/24",
+    "time": "16:49:00",
+    "recorder": "尾崎",
+    "target_employee_code": "07013660",
+    "target_employee_id": "07013660",
+    "place": null,
+    "kind": "病院",
+    "status": "申請中",
+    "reg_img1": null,
+    "reg_img1_url": null,
+    "reg_img2": null,
+    "reg_img2_url": null,
+    "request_note": "右手首を動かすと痛いので病院へ行きたい",
+    "responses": [
+      {
+        "date": "2026/12/25",
+        "time": "8:50:00",
+        "responder": "尾崎",
+        "img1": null,
+        "img1_url": null,
+        "img2": null,
+        "img2_url": null,
+        "note": "金澤整形外科にて、シップと痛み止を"
+      }
+    ],
+    "overall_note": null
   }
 ]
